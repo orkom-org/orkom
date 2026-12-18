@@ -278,6 +278,13 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
 @media(max-width:940px){.news-feed{grid-auto-columns:minmax(260px,calc((100% - 16px)/2))}.workspace-grid{grid-template-columns:165px minmax(0,1fr)}.application-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
 @media(max-width:700px){.key-stats{gap:0;grid-template-columns:1fr 1fr}.key-stats .stat{display:block;padding:12px 0 12px 15px;min-height:110px}.key-stats .stat strong{font-size:clamp(50px,13vw,77px);display:block}.key-stats .stat span{font-size:14px;display:block;margin-top:10px}.progress-board{grid-template-columns:1fr}.progress-summary,.progress-bars{padding:23px}.progress-summary strong{font-size:89px}.news-feed{grid-auto-columns:minmax(245px,82%);gap:12px}.news-card-body{padding:16px}.news-card h3{font-size:21px}.application-layout{display:block}.application-options{margin:0 0 16px}.application-option{padding:14px}.page-shell,.workspace-page{width:calc(100% - 36px);padding-top:27px}.form-panel,.dash-card{padding:16px}.form-grid{grid-template-columns:1fr;gap:0}.workspace-grid{display:block}.workspace-nav{position:static;display:flex;overflow:auto;margin-bottom:14px}.workspace-nav button{white-space:nowrap;border-bottom:0;border-right:1px solid var(--stroke)}.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-kpi{padding:14px}.dash-kpi strong{font-size:37px}.dash-table{min-width:520px}.article-page .news-photo{aspect-ratio:1.4}}
 
+/* Keep the cabinet entry visible alongside the hamburger on mobile. */
+@media (max-width: 1000px){
+  .header-inner{gap:8px}
+  .header-inner .header-cta{display:inline-flex;order:1;margin-left:auto;flex-shrink:0;min-height:40px;padding:8px 10px;font-size:13px}
+  .header-inner .menu-toggle{order:2;margin-left:0;flex-shrink:0;width:38px;padding:7px}
+  .header-inner .brand-logo{width:clamp(82px,26vw,127px)}
+}
 </style>
 </head>
 <body>
@@ -290,7 +297,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
         <a href="#about">О нас</a><a href="#results">Проекты</a><a href="#directions">Направления</a>
         <a href="#news">Новости</a><a href="#join">Подать заявку</a>
       </nav>
-      <a class="button header-cta" href="?view=apply&type=participation">Подать заявку</a>
+      <a class="button header-cta" href="https://script.google.com/macros/s/AKfycbzzWjylBrbGCr_xaZgAw2eMj3VHRsQxgkk43zl9bByr1FamNOki8VXM73x0KQ6KUior/exec" rel="nofollow">Личный кабинет</a>
     </div>
   </header>
   <main id="main" class="home-main">
