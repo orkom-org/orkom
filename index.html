@@ -354,7 +354,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
       <div class="section-heading"><h2 class="display">НАЙДИ СВОЁ ДЕЛО.</h2><p>В ОРКОМе есть разные команды. Выбери то, что интересно именно тебе.</p></div>
       <div class="directions-grid">
         <div class="direction-list" role="tablist" aria-label="Выбрать направление">
-          <button type="button" role="tab" id="dir-sport" aria-selected="true" aria-controls="direction-panel" data-direction="sport">Спорт и мероприятия<span>+</span></button>
+          <button type="button" role="tab" id="dir-sport" aria-selected="true" aria-controls="direction-panel" data-direction="sport">Мероприятия<span>+</span></button>
           <button type="button" role="tab" id="dir-media" aria-selected="false" aria-controls="direction-panel" data-direction="media" tabindex="-1">Медиа<span>+</span></button>
           <button type="button" role="tab" id="dir-music" aria-selected="false" aria-controls="direction-panel" data-direction="music" tabindex="-1">Музыка<span>+</span></button>
           <button type="button" role="tab" id="dir-games" aria-selected="false" aria-controls="direction-panel" data-direction="games" tabindex="-1">Настольные игры<span>+</span></button>
@@ -362,7 +362,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
         </div>
         <div class="direction-panel" id="direction-panel" role="tabpanel" aria-labelledby="dir-sport" tabindex="0">
           <span class="mark panel-mark" aria-hidden="true"></span>
-          <div><p class="eyebrow" id="direction-kicker">Организация событий</p><h3 id="direction-title">Спорт и мероприятия</h3><p id="direction-text">Проводим школьные турниры, организуем соревнования и помогаем воплощать идеи в события.</p></div>
+          <div><p class="eyebrow" id="direction-kicker">Организация событий</p><h3 id="direction-title">Мероприятия</h3><p id="direction-text">Проводим школьные турниры, организуем соревнования и помогаем воплощать идеи в события.</p></div>
           <a id="direction-apply" class="button cream-button" href="?view=apply&type=participation&department=sport">Хочу участвовать</a>
         </div>
       </div>
@@ -420,7 +420,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const deps = {
-    sport:{name:'Спорт и мероприятия',kicker:'Организация событий',text:'Проводим школьные турниры, организуем соревнования и помогаем воплощать идеи в события.'},
+    sport:{name:'Мероприятия',kicker:'Организация событий',text:'Проводим школьные турниры, организуем соревнования и помогаем воплощать идеи в события.'},
     media:{name:'Медиа',kicker:'Школьное медиапространство',text:'Рассказываем о школьной жизни, готовим контент, освещаем мероприятия и развиваем школьные медиа.'},
     music:{name:'Музыка',kicker:'Творчество и выступления',text:'Репетируем вместе, организуем концерты и создаём возможности для творческого самовыражения.'},
     games:{name:'Настольные игры',kicker:'Общение и игры',text:'Собираемся за настольными играми, знакомим учеников с новыми форматами и создаём дружное сообщество.'},
