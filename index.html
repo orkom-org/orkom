@@ -319,7 +319,7 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
       <div class="shell">
         <div class="stats-top"><h2 id="stats-title" class="eyebrow">ОРКОМ В ЦИФРАХ</h2><p>Организация сегодня · итоги I–II модулей</p></div>
         <div class="stats-grid key-stats">
-          <div class="stat"><strong>18</strong><span>участников<br>организации</span></div>
+          <div class="stat"><strong id="member-total">—</strong><span>участников<br>организации</span></div>
           <div class="stat"><strong>17,35</strong><span>балла<br>за I–II модули</span></div>
         </div>
       </div>
@@ -611,6 +611,25 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
   init();
 })();
 
+</script>
+<script>
+(()=>{
+ const el=document.getElementById('member-total');if(!el)return;
+ const endpoint=document.querySelector('a.header-cta').href;
+ let pending=false,last=0;
+ function refresh(){
+ if(document.hidden||pending||Date.now()-last<3000)return;
+ last=Date.now();pending=true;
+ const script=document.createElement('script');
+ const done=()=>{pending=false;script.remove();clearTimeout(timer)};
+ const timer=setTimeout(done,15000);
+ script.onload=script.onerror=done;
+ script.src=endpoint+'?feed=members&callback=ORKOM_MEMBERS&t='+last;
+ document.head.appendChild(script);
+ }
+ window.ORKOM_MEMBERS=({total})=>{if(Number.isInteger(total)&&total>=0&&total<=5000)el.textContent=String(total)};
+ refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);window.addEventListener('pageshow',refresh);
+})();
 </script>
 </body>
 </html>
