@@ -461,7 +461,24 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
     if(location.protocol==='file:')return;
     try {const health=await api('health');available=health.ready===true;intakeOpen=health.intake_open===true;csrf=health.csrf||'';user=health.user||null; if(available){const r=await api('news');news=r.items;}}catch{}
   }
+  let fetchingNews=false,lastNews=0;
+  function syncNews(){
+    if(fetchingNews||Date.now()-lastNews<5000)return;
+    fetchingNews=true;lastNews=Date.now();
+    const script=document.createElement('script');
+    const finish=()=>{clearTimeout(timer);script.remove();fetchingNews=false;};
+    const fail=()=>{finish();if(view==='news'&&!news.some(n=>n.id===params.get('id')))page('Не удалось загрузить новость','Обнови страницу, чтобы повторить попытку.','');};
+    const timer=setTimeout(fail,25000);
+    window.ORKOM_NEWS=data=>{
+      if(data.error||!Array.isArray(data.items)){fail();return;}
+      finish();news=[...data.items,...initialNews];
+      if(view==='home')renderNewsFeed();else article();
+    };
+    script.onerror=fail;script.src='https://script.google.com/macros/s/AKfycbzzWjylBrbGCr_xaZgAw2eMj3VHRsQxgkk43zl9bByr1FamNOki8VXM73x0KQ6KUior/exec?feed=news&callback=ORKOM_NEWS&t='+lastNews;
+    document.head.appendChild(script);
+  }
   function photo(item) {
+    if(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(item.image_data||''))return '<div class="news-photo custom"><img alt="" src="'+esc(item.image_data)+'" loading="lazy"></div>';
     const klass=['checkers','music','server'].includes(item.image)?item.image:'custom';
     const img=item.media_url&&/^media\/[a-f0-9]+\.(jpg|jpeg|png|webp)$/.test(item.media_url)?'<img alt="" src="'+esc(item.media_url)+'" loading="lazy">':'';
     return '<div class="news-photo '+klass+'">'+img+'</div>';
@@ -601,8 +618,13 @@ body{font-family:var(--body);font-size:16px;line-height:1.5}
     initHeader();
     if(view==='home'){initHome();}
     else {setRoute(view==='cabinet'?'Кабинет':'ОРКОМ');route.innerHTML='<div class="page-shell"><p class="empty-state">Загрузка…</p></div>';}
+    if(view==='home'||view==='news'){
+      if(view==='news'&&initialNews.some(n=>n.id===params.get('id')))article();
+      syncNews();document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNews()});
+      if(view==='home')setInterval(()=>{if(!document.hidden)syncNews()},60000);
+      return;
+    }
     await checkBackend();
-    if(view==='home'){renderNewsFeed();return;}
     if(view==='apply'){application();return;}
     if(view==='news'){article();return;}
     if(view==='cabinet'){user?workspace():login();return;}
